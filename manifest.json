@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Nostr Like Button",
+  "version": "1.0",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://x.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/dist/*", "inject.js", "bridge.js", "window.nostr.min.js"],
+      "matches": ["https://x.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+export default class NostrDm extends HTMLElement {
+    private rendered;
+    private nostrService;
+    private theme;
+    private recipientNpub;
+    private recipientNip05;
+    private recipientName;
+    private recipientPicture;
+    private recipientPubkey;
+    private message;
+    private isLoading;
+    private isFinding;
+    private isError;
+    private errorMessage;
+    private isSent;
+    private boundHandleFind;
+    private boundHandleSend;
+    private boundHandleTextareaChange;
+    constructor();
+    getRelays: () => readonly ["wss://relay.damus.io", "wss://nostr.wine", "wss://relay.nostr.net", "wss://relay.nostr.band", "wss://nos.lol", "wss://nostr-pub.wellorder.net", "wss://relay.getalby.com", "wss://relay.primal.net"] | string[];
+    getTheme: () => Promise<void>;
+    getRecipient: () => void;
+    connectedCallback(): void;
+    static get observedAttributes(): string[];
+    attributeChangedCallback(name: string, _oldValue: string | null, newValue: string | null): void;
+    private lookupRecipient;
+    private lookupRecipientByNip05;
+    private handleFindClick;
+    private handleSendClick;
+    private handleTextareaChange;
+    attachEventListeners(): void;
+    disconnectedCallback(): void;
+    private render;
+}
